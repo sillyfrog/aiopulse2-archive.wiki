@@ -4,6 +4,8 @@ A place to document the API as we figured things out.
 
 Connectivity to the hub is on TCP port 1487. The format is roughly the same as [v1 serial protocol](https://www.rolleaseacmeda.com/docs/default-source/us/smart-home-integration/serial-protocol/Serial_Protocol_PRGM_GL_v1_3pdf.pdf?sfvrsn=26).
 
+The hub only supports one connection at a time. When connecting, any other existing connections are terminated.
+
 Commands and responses start with a `!` and end with a `;`, new lines etc are ignored. After the `!`, the ID of the device is next, with `000` used to refer to the hub itself. Next following the action / type of data. See below for more details.
 
 Much of this is documented by using the Pulse LINQ Control Utility.
