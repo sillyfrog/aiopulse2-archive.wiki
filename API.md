@@ -1,0 +1,44 @@
+A place to document the API as we figured things out.
+
+# Connectivity
+
+Connectivity to the hub is on TCP port 1487. The format is roughly the same as [v1 serial protocol](https://www.rolleaseacmeda.com/docs/default-source/us/smart-home-integration/serial-protocol/Serial_Protocol_PRGM_GL_v1_3pdf.pdf?sfvrsn=26).
+
+Commands and responses start with a `!` and end with a `;`, new lines etc are ignored. After the `!`, the ID of the device is next, with `000` used to refer to the hub itself. Next following the action / type of data. See below for more details.
+
+Much of this is documented by using the Pulse LINQ Control Utility.
+
+# Commands
+
+## Hub
+Below is a table of known / useful commands for communicating with the Pulse 2 Hub.
+
+| Query  | Format  | Response Format  | Eg Query  | Eg Response  | Comments |
+|---|---|---|---|---|---|
+| Hub Name  | `!000NAME?;` | `!000NAME{name};` | `!000NAME?;`  | `!000NAMEdefault;`  | Unsure how spaces and `;` are handled |
+| Mac Address | `!000MAC?;` | `!000MAC{mac};`  | `!000MACc4:4f:33:aa:bb:cc;`  | The MAC address of the Hub (unsure if the WiFi and Ethernet share the same MAC, or which MAC address is selected).  |
+| Serial Number | `!000SN?;` | `!000SN{serial};` | `!000SN?;`  | `!000SN1234567;`  | |
+| Firmware Version | `!000FWV?;` | `!000FWV{version};` | `!000FWV?;` | `!000FWV010000;` | Format is assumed to be 2 digits per version section, eg, the example is v`1.0.0` |
+| Device and Motor info | `!000v?;` | `!{id}v{type}{version};` - one for each device | `!000v?;` | `!BR1vB10;` or `!D55vD24;` | There is one response one per associated device, including the hub. See Device Info below for more information. |
+
+## Device Info
+
+Responses in the format `!{id}v{type}{version};` are providing information about the mentioned device (by `id`). This typically comes from a `!000v?;` query.
+
+The `id` appears to be case insensitive, but it's recommended you always run it in upper case.
+
+`type` is a single letter, currently known (best guess) types are:
+| Letter | Type |
+|---|---|
+| A | AC motor |
+| B | Hub
+| C | Curtain motor |
+| D | DC (battery?) motor |
+| S | Socket |
+| L | Lighting devices |
+
+`version` is the version of the device (best guess)
+
+
+
+
