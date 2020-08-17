@@ -1,4 +1,4 @@
-A place to document the API as we figured things out.
+A place to document the API as we figured things out. The documentation provided by Automate are available [here](https://github.com/sillyfrog/aiopulse2/issues/1).
 
 # Connectivity
 
